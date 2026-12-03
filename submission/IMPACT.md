@@ -15,7 +15,7 @@ Descripción cualitativa de quién podría beneficiarse y cómo. No contiene aho
 - **Fewer false positives in the synthetic experiment.** In the synthetic experiment, the corrected version reduced false positives by 77.4 % compared with the original version (6 731 → 1 524, seeds 130–159). This has not been measured on real installations.
 - **Findings a technician can check.** Each finding lists the methods that agree, the physical evidence, the context and possible causes, plus what information would confirm them.
 - **Investment decisions on honest numbers.** Combined measures are not double counted, payback is shown with its assumptions, and every projection is labeled as such.
-- **Low barrier to entry.** No sensors, accounts or paid AI services are required. The interface works in Spanish and English and the code is planned to be released under an open-source license ([PENDIENTE: aprobación de la licencia MIT por la propietaria]).
+- **Low barrier to entry.** No sensors, accounts or paid AI services are required. The interface works in Spanish and English and the code is planned to be released under the MIT License.
 
 ### What is needed to demonstrate impact
 - Trials with real installations and real readings: [PENDIENTE: no hay pilotos reales].
@@ -33,7 +33,7 @@ Descripción cualitativa de quién podría beneficiarse y cómo. No contiene aho
 - **Menos falsos positivos en el experimento sintético.** En el experimento sintético, la versión corregida redujo los falsos positivos un 77,4 % frente a la versión original (6 731 → 1 524, semillas 130–159). No se ha medido en instalaciones reales.
 - **Hallazgos que un técnico puede comprobar.** Cada hallazgo indica los métodos que coinciden, la evidencia física, el contexto, las causas posibles y qué información las confirmaría.
 - **Decisiones de inversión con números honestos.** Las medidas combinadas no se cuentan dos veces, el retorno se muestra con sus supuestos y toda proyección se rotula como tal.
-- **Barrera de entrada baja.** No requiere sensores, cuentas ni servicios de IA de pago. La interfaz funciona en español e inglés y está previsto publicar el código con licencia de código abierto ([PENDIENTE: aprobación de la licencia MIT por la propietaria]).
+- **Barrera de entrada baja.** No requiere sensores, cuentas ni servicios de IA de pago. La interfaz funciona en español e inglés y está previsto publicar el código con Licencia MIT.
 
 ### Qué falta para demostrar impacto
 - Pruebas con instalaciones y lecturas reales: [PENDIENTE: no hay pilotos reales].

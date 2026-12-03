@@ -234,4 +234,4 @@ The project was built with Kiro's spec-driven workflow. Each version has a spec 
 
 ## License
 
-MIT, see [LICENSE](LICENSE). **The license is a draft pending approval by the project owner.**
+MIT License, see [LICENSE](LICENSE).

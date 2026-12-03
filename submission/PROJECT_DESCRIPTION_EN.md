@@ -87,4 +87,4 @@ The in-app guided tour has six steps (explore data, run the hybrid analysis, und
 - Demo video: [PENDIENTE: URL del video]
 - Live deployment (optional): [PENDIENTE: URL de despliegue, si se publica]
 - Method details: [`docs/EHDE_METHOD.md`](../docs/EHDE_METHOD.md)
-- License: MIT draft in `LICENSE`, [PENDIENTE: aprobación de la licencia por la propietaria]
+- License: MIT License, in `LICENSE`

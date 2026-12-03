@@ -234,4 +234,4 @@ El proyecto se construyó con el flujo de trabajo guiado por specs de Kiro. Cada
 
 ## Licencia
 
-MIT, ver [LICENSE](../LICENSE). **La licencia es un borrador pendiente de aprobación de la propietaria del proyecto.**
+Licencia MIT, ver [LICENSE](../LICENSE).

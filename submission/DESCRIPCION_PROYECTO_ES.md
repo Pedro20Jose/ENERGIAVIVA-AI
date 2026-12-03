@@ -87,4 +87,4 @@ El recorrido guiado de la aplicación tiene seis pasos (explorar datos, ejecutar
 - Video demo: [PENDIENTE: URL del video]
 - Despliegue (opcional): [PENDIENTE: URL de despliegue, si se publica]
 - Detalle del método: [`docs/EHDE_METHOD.md`](../docs/EHDE_METHOD.md)
-- Licencia: borrador MIT en `LICENSE`, [PENDIENTE: aprobación de la licencia por la propietaria]
+- Licencia: Licencia MIT, en `LICENSE`

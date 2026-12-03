@@ -7,7 +7,7 @@
 All boxes are unchecked on purpose. Tick them only after doing each step. / Todas las casillas están sin marcar a propósito.
 
 ## 1. Repository / Repositorio
-- [ ] Owner approves the MIT license draft in `LICENSE` (or chooses another approved open-source license) [PENDIENTE: aprobación de la licencia]
+- [x] Owner approves the MIT license draft in `LICENSE` (or chooses another approved open-source license)
 - [ ] Untrack files that `.gitignore` now excludes but were already versioned (manual git step described in the header comments of `.gitignore` and in `docs/SECURITY_NOTES.md` §7)
 - [ ] Remove absolute paths with the user name from versioned files before publishing (see `docs/SECURITY_NOTES.md` §7, finding on `.kiro/specs/tasks.md`)
 - [ ] Decide whether private files already in the git history must be removed from it before making the repository public

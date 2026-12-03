@@ -48,7 +48,7 @@ const es = {
   "about.identity.event": "Evento",
   "about.identity.eventValue": "Kiroween 2026 · categoría Frankenstein",
   "about.identity.license": "Licencia",
-  "about.identity.licenseValue": "MIT, pendiente de aprobación definitiva del propietario.",
+  "about.identity.licenseValue": "Licencia MIT",
   "about.identity.repo": "Repositorio",
 
   // Mission
@@ -159,7 +159,7 @@ const en: Record<AboutKey, string> = {
   "about.identity.event": "Event",
   "about.identity.eventValue": "Kiroween 2026 · Frankenstein category",
   "about.identity.license": "License",
-  "about.identity.licenseValue": "MIT, pending final approval by the owner.",
+  "about.identity.licenseValue": "MIT License",
   "about.identity.repo": "Repository",
 
   "about.mission.title": "Mission",
