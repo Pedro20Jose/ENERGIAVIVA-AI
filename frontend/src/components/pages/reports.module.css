@@ -1,0 +1,786 @@
+/*
+ * ENERGIAVIVA AI - Report styles (task 11.2, Req 18.4; V8 task 4.3).
+ *
+ * CSS Module: every selector contains a local class, so nothing leaks to
+ * other pages. The screen controls follow the dark design system; the report
+ * itself is a white "paper" document (cover, contents, numbered sections,
+ * clean tables) that looks the same on screen and on paper. The global print
+ * rules that hide the Layout (sidebar, top bar, demo banner, tour) live in
+ * ReportsPage.tsx (PRINT_GLOBAL_CSS), because CSS Modules only accept local
+ * selectors.
+ *
+ * Every class carries the `rp` prefix. CSS Modules hash these names, but if
+ * this file were ever compiled as global CSS again, generic names such as
+ * `.block`, `.table`, `.section` or `.muted` would restyle every element of
+ * the app that uses the Tailwind utility or class of the same name.
+ *
+ * Elements styled here carry no Tailwind utilities, so the unlayered module
+ * rules never fight utilities on the same element.
+ */
+
+.rpRoot {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+/* ---- Screen controls ------------------------------------------------------ */
+
+.rpControlsGrid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .rpControlsGrid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+}
+
+.rpStack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.rpFieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.rpFieldLabel {
+  display: block;
+  padding: 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8b95a1;
+  margin-bottom: 10px;
+}
+
+.rpCheckList {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+}
+
+.rpCheckItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 0.875rem;
+  color: #e6edf3;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.rpCheckItem:hover {
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.rpCheckItem:has(input:checked) {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.rpCheckItem:has(input:focus-visible) {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+
+.rpCheckItem input {
+  accent-color: #10b981;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.rpCheckText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rpControlRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.rpSegmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.rpSegmented button {
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 7px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #a3adb8;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.rpSegmented button:hover {
+  color: #e6edf3;
+}
+
+.rpSegmented button:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+
+.rpSegmented button[aria-pressed="true"] {
+  color: #ecfdf5;
+  font-weight: 600;
+  background: rgba(16, 185, 129, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.35);
+}
+
+.rpActionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.rpActionGrid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  margin-top: 16px;
+}
+
+.rpFeedback {
+  margin-top: 16px;
+}
+
+/* Heading above the paper preview. */
+.rpPreviewHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.rpPreviewLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8b95a1;
+}
+
+.rpPreviewDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+}
+
+/* ---- Paper ---------------------------------------------------------------- */
+
+.rpPaperWrap {
+  min-width: 0;
+}
+
+.rpPaper {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  background: #ffffff;
+  color: #1f2937;
+  border-radius: 14px;
+  padding: 56px clamp(20px, 6vw, 72px) 48px;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.22), 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  counter-reset: report-section;
+}
+
+.rpPaper h2,
+.rpPaper h3,
+.rpPaper h4 {
+  color: #0f172a;
+}
+
+.rpPaper p {
+  margin: 8px 0;
+}
+
+/* Thin brand band along the top edge of the document. */
+.rpCoverBand {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, #059669, #0e7490 60%, #0ea5e9);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.rpCover {
+  padding-bottom: 32px;
+}
+
+.rpCoverTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.rpBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #047857;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rpDocTag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #475569;
+  padding: 3px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+}
+
+.rpCoverTitle {
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  line-height: 1.1;
+  font-weight: 700;
+  margin: 36px 0 28px;
+  letter-spacing: -0.02em;
+}
+
+.rpMetaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 0;
+  margin: 0 0 24px;
+  border-top: 1px solid #e2e8f0;
+  border-left: 1px solid #e2e8f0;
+}
+
+.rpMetaItem {
+  min-width: 0;
+  padding: 12px 16px;
+  border-right: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.rpMetaItem dt {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.rpMetaItem dd {
+  margin: 4px 0 0;
+  color: #0f172a;
+  overflow-wrap: anywhere;
+}
+
+.rpNotice {
+  border-left: 3px solid #f59e0b;
+  background: #fffbeb;
+  color: #78350f;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+}
+
+.rpNoticeInfo {
+  border-left: 3px solid #0ea5e9;
+  background: #f0f9ff;
+  color: #0c4a6e;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+}
+
+.rpLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 16px;
+  font-size: 0.8125rem;
+  color: #475569;
+}
+
+/* ---- Contents ------------------------------------------------------------- */
+
+.rpToc {
+  margin-top: 8px;
+  padding: 20px 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.rpTocTitle {
+  margin: 0 0 10px !important;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #047857;
+}
+
+.rpTocList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: report-toc;
+  display: grid;
+  gap: 2px 32px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+.rpTocList li {
+  counter-increment: report-toc;
+  min-width: 0;
+}
+
+.rpTocList a {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 0;
+  color: #0f172a;
+  text-decoration: none;
+  border-bottom: 1px dotted #cbd5e1;
+}
+
+.rpTocList a::before {
+  content: counter(report-toc, decimal-leading-zero);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #059669;
+  font-variant-numeric: tabular-nums;
+}
+
+.rpTocList a:hover {
+  color: #047857;
+}
+
+.rpTocList a:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+
+/* ---- Sections ------------------------------------------------------------- */
+
+.rpSection {
+  margin-top: 48px;
+  min-width: 0;
+}
+
+.rpSectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  padding-bottom: 10px;
+  margin: 0 0 18px;
+  border-bottom: 1px solid #e2e8f0;
+  counter-increment: report-section;
+}
+
+/* Section number, matching the contents list (sections render in the same order). */
+.rpSectionTitle::before {
+  content: counter(report-section, decimal-leading-zero);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 1.75rem;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #059669, #0e7490);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.rpSectionIcon {
+  color: #059669;
+  flex-shrink: 0;
+}
+
+.rpSubTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin: 24px 0 10px;
+}
+
+.rpMuted {
+  color: #64748b;
+  font-size: 0.8125rem;
+}
+
+.rpEmpty {
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 14px 16px;
+  color: #64748b;
+  font-style: italic;
+  background: #f8fafc;
+}
+
+/* ---- KPIs ----------------------------------------------------------------- */
+
+.rpKpiGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+}
+
+.rpKpi {
+  min-width: 0;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #10b981;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: #ffffff;
+}
+
+.rpKpiLabel {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.rpKpiValue {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 4px 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Badges (provenance) -------------------------------------------------- */
+
+.rpBadge {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.rpMeasured {
+  color: #047857;
+  background: #ecfdf5;
+}
+
+.rpCalculated {
+  color: #0369a1;
+  background: #f0f9ff;
+}
+
+.rpSynthetic {
+  color: #7c3aed;
+  background: #f5f3ff;
+}
+
+.rpSimulated,
+.rpProjected {
+  color: #b45309;
+  background: #fffbeb;
+  border-style: dashed;
+}
+
+.rpExample {
+  color: #be123c;
+  background: #fff1f2;
+}
+
+.rpReview {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+/* ---- Tables --------------------------------------------------------------- */
+
+.rpTableWrap {
+  overflow-x: auto;
+  min-width: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.rpTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.rpTable th,
+.rpTable td {
+  border-bottom: 1px solid #eef2f6;
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.rpTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.rpTable tbody tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+.rpTable th {
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.rpTable tfoot td {
+  font-weight: 700;
+  border-top: 2px solid #94a3b8;
+}
+
+.rpNum {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---- Blocks --------------------------------------------------------------- */
+
+.rpBlock {
+  min-width: 0;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #10b981;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-top: 12px;
+}
+
+.rpBlockProjected {
+  border-left-color: #f59e0b;
+}
+
+.rpBlockHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.rpList {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+
+.rpList li {
+  margin: 3px 0;
+}
+
+.rpFactGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 4px 16px;
+  margin-top: 10px;
+  font-size: 0.8125rem;
+}
+
+.rpFactGrid span {
+  color: #64748b;
+}
+
+/* The chart keeps its dark theme: a framed figure printed with exact colours. */
+.rpChartPanel {
+  min-width: 0;
+  overflow: hidden;
+  background: #111314;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 16px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.rpFooter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 48px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+/* ---- Print ---------------------------------------------------------------- */
+
+@media print {
+  .rpRoot {
+    gap: 0;
+  }
+
+  .rpRoot [data-print-hide],
+  .rpPreviewHead {
+    display: none !important;
+  }
+
+  .rpPaper {
+    max-width: none;
+    overflow: visible;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    color: #111827;
+    font-size: 10.5pt;
+  }
+
+  .rpCoverBand {
+    position: static;
+    margin-bottom: 18mm;
+  }
+
+  .rpCover {
+    break-after: avoid;
+  }
+
+  .rpToc {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .rpSection {
+    break-before: page;
+    page-break-before: always;
+    margin-top: 0;
+  }
+
+  .rpSectionTitle,
+  .rpSubTitle {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .rpTableWrap {
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  .rpTable {
+    font-size: 8.5pt;
+  }
+
+  /* Let headers wrap so wide tables fit the page width. */
+  .rpTable th {
+    white-space: normal;
+  }
+
+  .rpTable thead {
+    display: table-header-group;
+  }
+
+  .rpTable tr,
+  .rpBlock,
+  .rpKpi,
+  .rpChartPanel,
+  .rpMetaItem {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* The chart was laid out for the screen width: scale it down to the page. */
+  .rpChartPanel svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .rpTocList a {
+    border-bottom-color: #cbd5e1;
+  }
+
+  .rpFooter {
+    break-inside: avoid;
+  }
+
+  .rpBadge,
+  .rpNotice,
+  .rpNoticeInfo,
+  .rpKpi,
+  .rpToc,
+  .rpTable th,
+  .rpTable tbody tr:nth-child(even) td {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

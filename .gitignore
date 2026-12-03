@@ -1,0 +1,119 @@
+# ============================================================
+# ENERGIAVIVA AI — .gitignore
+# ============================================================
+#
+# PASO MANUAL — archivos que ya están versionados
+# Estas reglas solo afectan a archivos que git todavía no rastrea. Lo
+# que ya esté en el índice (p. ej. INFORME_TECNICO*.md o Kiro/, si se
+# añadieron antes de estas reglas) sigue versionado aunque se ignore.
+# La propietaria debe retirarlo del índice a mano, desde la raíz del
+# repositorio:
+#   git ls-files INFORME_TECNICO*.md Kiro/ frontend/.env.local
+#       (lista lo que sigue versionado; si no sale nada, no hay que hacer nada)
+#   git rm --cached INFORME_TECNICO*.md
+#       (lo saca del índice; NO borra los archivos del disco)
+#   git rm -r --cached Kiro/              (solo si aparece en la lista)
+#   git rm --cached frontend/.env.local   (solo si aparece en la lista)
+#   git commit -m "chore: stop tracking private files"
+# Sacar un archivo del índice no lo elimina del historial ya publicado:
+# si un archivo con credenciales llegó a subirse, hay que rotarlas.
+#
+# NOTA frontend/: si frontend/.gitignore contiene la regla `.env*` sin la
+# excepción `!.env.example`, esa regla prevalece sobre este archivo dentro
+# de frontend/ e ignora también frontend/.env.example. Para versionar la
+# plantilla: añadir `!.env.example` debajo de `.env*` en frontend/.gitignore,
+# o forzarla una sola vez con `git add -f frontend/.env.example`.
+# ============================================================
+
+# Binarios del IDE Kiro (no forman parte del código del proyecto)
+Kiro/
+
+# Entornos virtuales Python
+venv/
+.venv/
+backend/venv/
+backend/.venv/
+env/
+.env_python/
+
+# Dependencias Node.js
+node_modules/
+frontend/node_modules/
+
+# Archivos de entorno con credenciales (NUNCA al repositorio)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.production
+backend/.env
+frontend/.env.local
+frontend/.env.production.local
+# Cualquier otra variante (.env.development, .env.staging, …)
+.env.*
+# …excepto las plantillas sin secretos, que SÍ se versionan
+!.env.example
+
+# Build y caché de Next.js
+frontend/.next/
+frontend/out/
+
+# Caché de TypeScript
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
+
+# Caché de Python / pytest
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Sistema operativo
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Credenciales y claves privadas
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Informes técnicos privados (contienen rutas personales del equipo local).
+# El patrón cubre también el futuro INFORME_TECNICO_V7.md.
+INFORME_TECNICO*.md
+
+# ============================================================
+# INCLUIR EXPLÍCITAMENTE (no excluir):
+# .kiro/specs/   — documentación de competencia, con sus subcarpetas
+#                  (p. ej. .kiro/specs/energiaviva-v7-competition/)
+# Estas negaciones deben quedar al final para prevalecer sobre las
+# reglas anteriores.
+# ============================================================
+!.kiro/
+!.kiro/specs/
+!.kiro/specs/*.md
+!.kiro/specs/**

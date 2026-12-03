@@ -1,0 +1,1047 @@
+{
+  "experiment": "compare_detectors",
+  "version": "1.0.0",
+  "synthetic_data": true,
+  "profile": "compact",
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
+  ],
+  "calibration_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "evaluation_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
+  ],
+  "seeds_overlapping_calibration": [],
+  "calibration": "none: every method uses its function defaults; no threshold is tuned on any seed set",
+  "parameters": {
+    "zscore": {
+      "threshold": 3.0
+    },
+    "iqr": {
+      "multiplier": 1.5
+    },
+    "isolation_forest": {
+      "contamination": 0.05
+    },
+    "ehde": {
+      "config": "default AnalysisConfig (request without 'config' or 'weights')"
+    }
+  },
+  "ground_truth_rule": "Positive = the reading's ground-truth category has requires_review=True (real energy/physical problems: excess_consumption, outlier, efficiency_loss). Negative = every other category, even if statistically unusual: normal, legitimate_variation (declared), regime_change (declared), maintenance_test (declared maintenance) and insufficient_data. The rule is read from ground_truth['categories'][code]['requires_review']; detectors never see labels.",
+  "positive_categories": [
+    "efficiency_loss",
+    "excess_consumption",
+    "outlier"
+  ],
+  "negative_categories": [
+    "insufficient_data",
+    "legitimate_variation",
+    "maintenance_test",
+    "normal",
+    "regime_change"
+  ],
+  "prediction_rules": {
+    "zscore": "Positive if the reading index is in detect_zscore(...)['anomalies']; not evaluated if warning_code in INSUFFICIENT_DATA/EMPTY_SERIES/INVALID_VALUES.",
+    "iqr": "Positive if the reading index is in detect_iqr(...)['anomalies']; not evaluated if warning_code in INSUFFICIENT_DATA/EMPTY_SERIES/INVALID_VALUES.",
+    "isolation_forest": "Positive if the reading index is in detect_isolation_forest(...)['anomalies']; not evaluated if warning_code in INSUFFICIENT_DATA/EMPTY_SERIES/INVALID_VALUES.",
+    "ehde": "Positive if per_reading['classification'] is neither 'normal' nor 'insufficient_information'; negative if 'normal'; 'insufficient_information' readings are not evaluated and reported separately."
+  },
+  "metric_definitions": {
+    "precision": "TP / (TP + FP); None when TP + FP = 0 (no positive predictions).",
+    "recall": "TP / (TP + FN); None when TP + FN = 0 (no actual positives).",
+    "f1": "2*P*R / (P + R); None when precision or recall is None; 0.0 when P + R = 0.",
+    "aggregation": "Confusion matrices are summed over seeds (and equipment for the total): micro-average."
+  },
+  "methods": {
+    "zscore": {
+      "aggregate": {
+        "tp": 82,
+        "fp": 283,
+        "tn": 22222,
+        "fn": 2613,
+        "n": 25200,
+        "precision": 0.22465753424657534,
+        "recall": 0.030426716141001856,
+        "f1": 0.05359477124183006,
+        "notes": [],
+        "n_evaluated": 25200,
+        "n_not_evaluated": 90,
+        "by_category": {
+          "efficiency_loss": {
+            "n_readings": 1958,
+            "n_evaluated": 1958,
+            "n_flagged": 0
+          },
+          "excess_consumption": {
+            "n_readings": 617,
+            "n_evaluated": 617,
+            "n_flagged": 0
+          },
+          "insufficient_data": {
+            "n_readings": 90,
+            "n_evaluated": 0,
+            "n_flagged": 0
+          },
+          "legitimate_variation": {
+            "n_readings": 213,
+            "n_evaluated": 213,
+            "n_flagged": 0
+          },
+          "maintenance_test": {
+            "n_readings": 90,
+            "n_evaluated": 90,
+            "n_flagged": 90
+          },
+          "normal": {
+            "n_readings": 20554,
+            "n_evaluated": 20554,
+            "n_flagged": 192
+          },
+          "outlier": {
+            "n_readings": 120,
+            "n_evaluated": 120,
+            "n_flagged": 82
+          },
+          "regime_change": {
+            "n_readings": 1648,
+            "n_evaluated": 1648,
+            "n_flagged": 1
+          }
+        }
+      },
+      "by_equipment": {
+        "demo-eq-compressor": {
+          "tp": 22,
+          "fp": 0,
+          "tn": 4363,
+          "fn": 655,
+          "n": 5040,
+          "precision": 1.0,
+          "recall": 0.03249630723781388,
+          "f1": 0.06294706723891272,
+          "notes": [],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "excess_consumption": {
+              "n_readings": 617,
+              "n_evaluated": 617,
+              "n_flagged": 0
+            },
+            "legitimate_variation": {
+              "n_readings": 213,
+              "n_evaluated": 213,
+              "n_flagged": 0
+            },
+            "normal": {
+              "n_readings": 4150,
+              "n_evaluated": 4150,
+              "n_flagged": 0
+            },
+            "outlier": {
+              "n_readings": 60,
+              "n_evaluated": 60,
+              "n_flagged": 22
+            }
+          }
+        },
+        "demo-eq-pump": {
+          "tp": 60,
+          "fp": 90,
+          "tn": 2932,
+          "fn": 1958,
+          "n": 5040,
+          "precision": 0.4,
+          "recall": 0.02973240832507433,
+          "f1": 0.05535055350553505,
+          "notes": [],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "efficiency_loss": {
+              "n_readings": 1958,
+              "n_evaluated": 1958,
+              "n_flagged": 0
+            },
+            "maintenance_test": {
+              "n_readings": 90,
+              "n_evaluated": 90,
+              "n_flagged": 90
+            },
+            "normal": {
+              "n_readings": 2932,
+              "n_evaluated": 2932,
+              "n_flagged": 0
+            },
+            "outlier": {
+              "n_readings": 60,
+              "n_evaluated": 60,
+              "n_flagged": 60
+            }
+          }
+        },
+        "demo-eq-motor": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "n": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "notes": [
+            "precision undefined (None): TP + FP = 0, no positive predictions",
+            "recall undefined (None): TP + FN = 0, no actual positives",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 0,
+          "n_not_evaluated": 90,
+          "by_category": {
+            "insufficient_data": {
+              "n_readings": 90,
+              "n_evaluated": 0,
+              "n_flagged": 0
+            }
+          }
+        },
+        "demo-eq-hvac": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 5040,
+          "fn": 0,
+          "n": 5040,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "notes": [
+            "precision undefined (None): TP + FP = 0, no positive predictions",
+            "recall undefined (None): TP + FN = 0, no actual positives",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "normal": {
+              "n_readings": 5040,
+              "n_evaluated": 5040,
+              "n_flagged": 0
+            }
+          }
+        },
+        "demo-eq-refrigeration": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 5039,
+          "fn": 0,
+          "n": 5040,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null,
+          "notes": [
+            "recall undefined (None): TP + FN = 0, no actual positives",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "normal": {
+              "n_readings": 3392,
+              "n_evaluated": 3392,
+              "n_flagged": 0
+            },
+            "regime_change": {
+              "n_readings": 1648,
+              "n_evaluated": 1648,
+              "n_flagged": 1
+            }
+          }
+        },
+        "demo-eq-water-heater": {
+          "tp": 0,
+          "fp": 192,
+          "tn": 4848,
+          "fn": 0,
+          "n": 5040,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null,
+          "notes": [
+            "recall undefined (None): TP + FN = 0, no actual positives",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "normal": {
+              "n_readings": 5040,
+              "n_evaluated": 5040,
+              "n_flagged": 192
+            }
+          }
+        }
+      }
+    },
+    "iqr": {
+      "aggregate": {
+        "tp": 60,
+        "fp": 1042,
+        "tn": 21463,
+        "fn": 2635,
+        "n": 25200,
+        "precision": 0.0544464609800363,
+        "recall": 0.022263450834879406,
+        "f1": 0.03160389781406373,
+        "notes": [],
+        "n_evaluated": 25200,
+        "n_not_evaluated": 90,
+        "by_category": {
+          "efficiency_loss": {
+            "n_readings": 1958,
+            "n_evaluated": 1958,
+            "n_flagged": 0
+          },
+          "excess_consumption": {
+            "n_readings": 617,
+            "n_evaluated": 617,
+            "n_flagged": 0
+          },
+          "insufficient_data": {
+            "n_readings": 90,
+            "n_evaluated": 0,
+            "n_flagged": 0
+          },
+          "legitimate_variation": {
+            "n_readings": 213,
+            "n_evaluated": 213,
+            "n_flagged": 0
+          },
+          "maintenance_test": {
+            "n_readings": 90,
+            "n_evaluated": 90,
+            "n_flagged": 90
+          },
+          "normal": {
+            "n_readings": 20554,
+            "n_evaluated": 20554,
+            "n_flagged": 919
+          },
+          "outlier": {
+            "n_readings": 120,
+            "n_evaluated": 120,
+            "n_flagged": 60
+          },
+          "regime_change": {
+            "n_readings": 1648,
+            "n_evaluated": 1648,
+            "n_flagged": 33
+          }
+        }
+      },
+      "by_equipment": {
+        "demo-eq-compressor": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 4363,
+          "fn": 677,
+          "n": 5040,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "notes": [
+            "precision undefined (None): TP + FP = 0, no positive predictions",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "excess_consumption": {
+              "n_readings": 617,
+              "n_evaluated": 617,
+              "n_flagged": 0
+            },
+            "legitimate_variation": {
+              "n_readings": 213,
+              "n_evaluated": 213,
+              "n_flagged": 0
+            },
+            "normal": {
+              "n_readings": 4150,
+              "n_evaluated": 4150,
+              "n_flagged": 0
+            },
+            "outlier": {
+              "n_readings": 60,
+              "n_evaluated": 60,
+              "n_flagged": 0
+            }
+          }
+        },
+        "demo-eq-pump": {
+          "tp": 60,
+          "fp": 90,
+          "tn": 2932,
+          "fn": 1958,
+          "n": 5040,
+          "precision": 0.4,
+          "recall": 0.02973240832507433,
+          "f1": 0.05535055350553505,
+          "notes": [],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "efficiency_loss": {
+              "n_readings": 1958,
+              "n_evaluated": 1958,
+              "n_flagged": 0
+            },
+            "maintenance_test": {
+              "n_readings": 90,
+              "n_evaluated": 90,
+              "n_flagged": 90
+            },
+            "normal": {
+              "n_readings": 2932,
+              "n_evaluated": 2932,
+              "n_flagged": 0
+            },
+            "outlier": {
+              "n_readings": 60,
+              "n_evaluated": 60,
+              "n_flagged": 60
+            }
+          }
+        },
+        "demo-eq-motor": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "n": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "notes": [
+            "precision undefined (None): TP + FP = 0, no positive predictions",
+            "recall undefined (None): TP + FN = 0, no actual positives",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 0,
+          "n_not_evaluated": 90,
+          "by_category": {
+            "insufficient_data": {
+              "n_readings": 90,
+              "n_evaluated": 0,
+              "n_flagged": 0
+            }
+          }
+        },
+        "demo-eq-hvac": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 5040,
+          "fn": 0,
+          "n": 5040,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "notes": [
+            "precision undefined (None): TP + FP = 0, no positive predictions",
+            "recall undefined (None): TP + FN = 0, no actual positives",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "normal": {
+              "n_readings": 5040,
+              "n_evaluated": 5040,
+              "n_flagged": 0
+            }
+          }
+        },
+        "demo-eq-refrigeration": {
+          "tp": 0,
+          "fp": 33,
+          "tn": 5007,
+          "fn": 0,
+          "n": 5040,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null,
+          "notes": [
+            "recall undefined (None): TP + FN = 0, no actual positives",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "normal": {
+              "n_readings": 3392,
+              "n_evaluated": 3392,
+              "n_flagged": 0
+            },
+            "regime_change": {
+              "n_readings": 1648,
+              "n_evaluated": 1648,
+              "n_flagged": 33
+            }
+          }
+        },
+        "demo-eq-water-heater": {
+          "tp": 0,
+          "fp": 919,
+          "tn": 4121,
+          "fn": 0,
+          "n": 5040,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null,
+          "notes": [
+            "recall undefined (None): TP + FN = 0, no actual positives",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "normal": {
+              "n_readings": 5040,
+              "n_evaluated": 5040,
+              "n_flagged": 919
+            }
+          }
+        }
+      }
+    },
+    "isolation_forest": {
+      "aggregate": {
+        "tp": 223,
+        "fp": 1127,
+        "tn": 21378,
+        "fn": 2472,
+        "n": 25200,
+        "precision": 0.16518518518518518,
+        "recall": 0.08274582560296846,
+        "f1": 0.11025957972805932,
+        "notes": [],
+        "n_evaluated": 25200,
+        "n_not_evaluated": 90,
+        "by_category": {
+          "efficiency_loss": {
+            "n_readings": 1958,
+            "n_evaluated": 1958,
+            "n_flagged": 33
+          },
+          "excess_consumption": {
+            "n_readings": 617,
+            "n_evaluated": 617,
+            "n_flagged": 70
+          },
+          "insufficient_data": {
+            "n_readings": 90,
+            "n_evaluated": 0,
+            "n_flagged": 0
+          },
+          "legitimate_variation": {
+            "n_readings": 213,
+            "n_evaluated": 213,
+            "n_flagged": 0
+          },
+          "maintenance_test": {
+            "n_readings": 90,
+            "n_evaluated": 90,
+            "n_flagged": 90
+          },
+          "normal": {
+            "n_readings": 20554,
+            "n_evaluated": 20554,
+            "n_flagged": 892
+          },
+          "outlier": {
+            "n_readings": 120,
+            "n_evaluated": 120,
+            "n_flagged": 120
+          },
+          "regime_change": {
+            "n_readings": 1648,
+            "n_evaluated": 1648,
+            "n_flagged": 145
+          }
+        }
+      },
+      "by_equipment": {
+        "demo-eq-compressor": {
+          "tp": 130,
+          "fp": 140,
+          "tn": 4223,
+          "fn": 547,
+          "n": 5040,
+          "precision": 0.48148148148148145,
+          "recall": 0.19202363367799113,
+          "f1": 0.2745512143611404,
+          "notes": [],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "excess_consumption": {
+              "n_readings": 617,
+              "n_evaluated": 617,
+              "n_flagged": 70
+            },
+            "legitimate_variation": {
+              "n_readings": 213,
+              "n_evaluated": 213,
+              "n_flagged": 0
+            },
+            "normal": {
+              "n_readings": 4150,
+              "n_evaluated": 4150,
+              "n_flagged": 140
+            },
+            "outlier": {
+              "n_readings": 60,
+              "n_evaluated": 60,
+              "n_flagged": 60
+            }
+          }
+        },
+        "demo-eq-pump": {
+          "tp": 93,
+          "fp": 177,
+          "tn": 2845,
+          "fn": 1925,
+          "n": 5040,
+          "precision": 0.34444444444444444,
+          "recall": 0.046085232903865216,
+          "f1": 0.0812937062937063,
+          "notes": [],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "efficiency_loss": {
+              "n_readings": 1958,
+              "n_evaluated": 1958,
+              "n_flagged": 33
+            },
+            "maintenance_test": {
+              "n_readings": 90,
+              "n_evaluated": 90,
+              "n_flagged": 90
+            },
+            "normal": {
+              "n_readings": 2932,
+              "n_evaluated": 2932,
+              "n_flagged": 87
+            },
+            "outlier": {
+              "n_readings": 60,
+              "n_evaluated": 60,
+              "n_flagged": 60
+            }
+          }
+        },
+        "demo-eq-motor": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "n": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "notes": [
+            "precision undefined (None): TP + FP = 0, no positive predictions",
+            "recall undefined (None): TP + FN = 0, no actual positives",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 0,
+          "n_not_evaluated": 90,
+          "by_category": {
+            "insufficient_data": {
+              "n_readings": 90,
+              "n_evaluated": 0,
+              "n_flagged": 0
+            }
+          }
+        },
+        "demo-eq-hvac": {
+          "tp": 0,
+          "fp": 270,
+          "tn": 4770,
+          "fn": 0,
+          "n": 5040,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null,
+          "notes": [
+            "recall undefined (None): TP + FN = 0, no actual positives",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "normal": {
+              "n_readings": 5040,
+              "n_evaluated": 5040,
+              "n_flagged": 270
+            }
+          }
+        },
+        "demo-eq-refrigeration": {
+          "tp": 0,
+          "fp": 270,
+          "tn": 4770,
+          "fn": 0,
+          "n": 5040,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null,
+          "notes": [
+            "recall undefined (None): TP + FN = 0, no actual positives",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "normal": {
+              "n_readings": 3392,
+              "n_evaluated": 3392,
+              "n_flagged": 125
+            },
+            "regime_change": {
+              "n_readings": 1648,
+              "n_evaluated": 1648,
+              "n_flagged": 145
+            }
+          }
+        },
+        "demo-eq-water-heater": {
+          "tp": 0,
+          "fp": 270,
+          "tn": 4770,
+          "fn": 0,
+          "n": 5040,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null,
+          "notes": [
+            "recall undefined (None): TP + FN = 0, no actual positives",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "normal": {
+              "n_readings": 5040,
+              "n_evaluated": 5040,
+              "n_flagged": 270
+            }
+          }
+        }
+      }
+    },
+    "ehde": {
+      "aggregate": {
+        "tp": 770,
+        "fp": 6721,
+        "tn": 15784,
+        "fn": 1925,
+        "n": 25200,
+        "precision": 0.1027900146842878,
+        "recall": 0.2857142857142857,
+        "f1": 0.15118790496760257,
+        "notes": [],
+        "n_evaluated": 25200,
+        "n_not_evaluated": 90,
+        "by_category": {
+          "efficiency_loss": {
+            "n_readings": 1958,
+            "n_evaluated": 1958,
+            "n_flagged": 33
+          },
+          "excess_consumption": {
+            "n_readings": 617,
+            "n_evaluated": 617,
+            "n_flagged": 617
+          },
+          "insufficient_data": {
+            "n_readings": 90,
+            "n_evaluated": 0,
+            "n_flagged": 0
+          },
+          "legitimate_variation": {
+            "n_readings": 213,
+            "n_evaluated": 213,
+            "n_flagged": 213
+          },
+          "maintenance_test": {
+            "n_readings": 90,
+            "n_evaluated": 90,
+            "n_flagged": 90
+          },
+          "normal": {
+            "n_readings": 20554,
+            "n_evaluated": 20554,
+            "n_flagged": 4770
+          },
+          "outlier": {
+            "n_readings": 120,
+            "n_evaluated": 120,
+            "n_flagged": 120
+          },
+          "regime_change": {
+            "n_readings": 1648,
+            "n_evaluated": 1648,
+            "n_flagged": 1648
+          }
+        }
+      },
+      "by_equipment": {
+        "demo-eq-compressor": {
+          "tp": 677,
+          "fp": 353,
+          "tn": 4010,
+          "fn": 0,
+          "n": 5040,
+          "precision": 0.6572815533980583,
+          "recall": 1.0,
+          "f1": 0.7932044522554189,
+          "notes": [],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "excess_consumption": {
+              "n_readings": 617,
+              "n_evaluated": 617,
+              "n_flagged": 617
+            },
+            "legitimate_variation": {
+              "n_readings": 213,
+              "n_evaluated": 213,
+              "n_flagged": 213
+            },
+            "normal": {
+              "n_readings": 4150,
+              "n_evaluated": 4150,
+              "n_flagged": 140
+            },
+            "outlier": {
+              "n_readings": 60,
+              "n_evaluated": 60,
+              "n_flagged": 60
+            }
+          }
+        },
+        "demo-eq-pump": {
+          "tp": 93,
+          "fp": 177,
+          "tn": 2845,
+          "fn": 1925,
+          "n": 5040,
+          "precision": 0.34444444444444444,
+          "recall": 0.046085232903865216,
+          "f1": 0.0812937062937063,
+          "notes": [],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "efficiency_loss": {
+              "n_readings": 1958,
+              "n_evaluated": 1958,
+              "n_flagged": 33
+            },
+            "maintenance_test": {
+              "n_readings": 90,
+              "n_evaluated": 90,
+              "n_flagged": 90
+            },
+            "normal": {
+              "n_readings": 2932,
+              "n_evaluated": 2932,
+              "n_flagged": 87
+            },
+            "outlier": {
+              "n_readings": 60,
+              "n_evaluated": 60,
+              "n_flagged": 60
+            }
+          }
+        },
+        "demo-eq-motor": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "n": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "notes": [
+            "precision undefined (None): TP + FP = 0, no positive predictions",
+            "recall undefined (None): TP + FN = 0, no actual positives",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 0,
+          "n_not_evaluated": 90,
+          "by_category": {
+            "insufficient_data": {
+              "n_readings": 90,
+              "n_evaluated": 0,
+              "n_flagged": 0
+            }
+          }
+        },
+        "demo-eq-hvac": {
+          "tp": 0,
+          "fp": 270,
+          "tn": 4770,
+          "fn": 0,
+          "n": 5040,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null,
+          "notes": [
+            "recall undefined (None): TP + FN = 0, no actual positives",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "normal": {
+              "n_readings": 5040,
+              "n_evaluated": 5040,
+              "n_flagged": 270
+            }
+          }
+        },
+        "demo-eq-refrigeration": {
+          "tp": 0,
+          "fp": 5040,
+          "tn": 0,
+          "fn": 0,
+          "n": 5040,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null,
+          "notes": [
+            "recall undefined (None): TP + FN = 0, no actual positives",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "normal": {
+              "n_readings": 3392,
+              "n_evaluated": 3392,
+              "n_flagged": 3392
+            },
+            "regime_change": {
+              "n_readings": 1648,
+              "n_evaluated": 1648,
+              "n_flagged": 1648
+            }
+          }
+        },
+        "demo-eq-water-heater": {
+          "tp": 0,
+          "fp": 881,
+          "tn": 4159,
+          "fn": 0,
+          "n": 5040,
+          "precision": 0.0,
+          "recall": null,
+          "f1": null,
+          "notes": [
+            "recall undefined (None): TP + FN = 0, no actual positives",
+            "f1 undefined (None): precision or recall is undefined"
+          ],
+          "n_evaluated": 5040,
+          "n_not_evaluated": 0,
+          "by_category": {
+            "normal": {
+              "n_readings": 5040,
+              "n_evaluated": 5040,
+              "n_flagged": 881
+            }
+          }
+        }
+      }
+    }
+  },
+  "elapsed_s": 81.786,
+  "limitations": [
+    "Synthetic data only: the generator's physical models and injected scenarios are hypotheses, not real measurements; results may not transfer to real installations.",
+    "The ground-truth rule is a choice of this experiment: declared variations, declared regime changes and the maintenance test count as negatives. A different rule (e.g. any is_anomaly category as positive) would give different numbers.",
+    "Small sample: few equipment items per dataset and few positive readings per seed; per-equipment metrics rest on very few positives and no confidence intervals are computed.",
+    "No method was calibrated: all use their function defaults. The EHDE receives declared context (schedule, operating state, events) that the statistical detectors do not.",
+    "The EHDE runs the same statistical detectors internally, so the methods are not independent.",
+    "Readings that a method cannot evaluate are excluded from its metrics; methods may therefore be evaluated on different numbers of readings (see n_not_evaluated)."
+  ]
+}

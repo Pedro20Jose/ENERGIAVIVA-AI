@@ -1,0 +1,32 @@
+# ============================================================
+# ENERGIAVIVA AI — Render Blueprint (solo el backend FastAPI)
+# ============================================================
+# Este archivo no publica nada por sí mismo. Render lo lee cuando la
+# propietaria crea el Blueprint en el Dashboard (New > Blueprint).
+# El frontend Next.js se despliega en Vercel con Root Directory
+# `frontend`. Pasos completos y fuentes: docs/DEPLOYMENT.md
+# Referencia del formato: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: energiaviva-ai-backend
+    runtime: python
+    # Plan gratuito explícito: si se omite, Render usa `0.5c-512mb` (de pago).
+    # El plan gratuito suspende el servicio tras 15 min sin tráfico.
+    plan: free
+    # buildCommand y startCommand se ejecutan dentro de backend/.
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      # Versión completa de Python. Tiene prioridad sobre `.python-version`;
+      # mantener igual que backend/.python-version y backend/.env.example.
+      - key: PYTHON_VERSION
+        value: "3.14.10"
+      # Orígenes CORS permitidos: lista separada por comas, sin espacios
+      # y sin barra final (p. ej. el origen del frontend en Vercel).
+      # Nunca "*". `sync: false` hace que Render pida el valor al crear el
+      # Blueprint; aquí no se versiona ningún valor real. Después se edita
+      # en Dashboard > servicio > Environment.
+      - key: CORS_ORIGINS
+        sync: false

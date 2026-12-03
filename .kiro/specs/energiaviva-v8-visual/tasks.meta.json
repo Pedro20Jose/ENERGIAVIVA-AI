@@ -1,0 +1,244 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Corregir la base global: CSS, Layout y enrutado": [
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256230836
+      },
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256240212
+      },
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256806951
+      }
+    ],
+    "1.2 Corregir componentes compartidos, efectos y contenedores de gráficos": [
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256230944
+      },
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256240859
+      },
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256807540
+      }
+    ],
+    "2.1 Recomponer el Dashboard en diez secciones ordenadas": [
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256230986
+      },
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256812725
+      },
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796257294607
+      }
+    ],
+    "3. Checkpoint - Verificación del Dashboard por el Owner": [
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256231034
+      },
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796257295257
+      },
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796257575242
+      }
+    ],
+    "4.1 Instalaciones, Equipos y Lecturas": [
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256231085
+      },
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796257582390
+      },
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796258677340
+      }
+    ],
+    "4.2 Centro IA, Simulación, Optimizador y Recomendaciones": [
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256231139
+      },
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796257582593
+      },
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796258685144
+      }
+    ],
+    "4.3 Informes, Ajustes, modo demo y tour guiado": [
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256231197
+      },
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796257582722
+      },
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796258685336
+      },
+      {
+        "executionId": "582be600-85fd-4b4f-bfb5-be7ca2b8c14e",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796270860575
+      },
+      {
+        "executionId": "582be600-85fd-4b4f-bfb5-be7ca2b8c14e",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796271261696
+      }
+    ],
+    "5.1 Crear TechText y CircularCarousel": [
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256231260
+      },
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796257582884
+      },
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796258685548
+      }
+    ],
+    "5.2 Integrar en el Dashboard y cerrar i18n": [
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256231301
+      },
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796258692925
+      },
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796258949718
+      }
+    ],
+    "6.1 Ajustar animaciones y breakpoints y revisar todo el frontend": [
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256231363
+      },
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796258950520
+      },
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796259554743
+      }
+    ],
+    "7. Final checkpoint - Verificación técnica y visual del Owner": [
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256231408
+      },
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796259556940
+      },
+      {
+        "executionId": "582be600-85fd-4b4f-bfb5-be7ca2b8c14e",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796270860484
+      }
+    ],
+    "8. Escribir `INFORME_TECNICO_V8.md`": [
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256231460
+      }
+    ],
+    "1. Diagnóstico y recuperación estructural": [
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796256807595
+      }
+    ],
+    "2. Recomposición del Dashboard": [
+      {
+        "executionId": "f846554f-bc20-49e0-8e39-0ba9ab7a2b03",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796257294668
+      }
+    ],
+    "4. Rediseño de las demás pantallas con el sistema de diseño": [
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796258685417
+      }
+    ],
+    "5. Wordmark Tech Text y carrusel circular originales": [
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796258949797
+      }
+    ],
+    "6. Pulido de animaciones, responsividad y revisión estática": [
+      {
+        "executionId": "0974f8cb-4a04-44cc-b0e5-676767df6c8a",
+        "chatSessionId": "sess_c5aff2c5-e666-4dba-bbf8-08671f03a7a4",
+        "timestamp": 1796259554808
+      }
+    ]
+  }
+}

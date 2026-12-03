@@ -1,0 +1,308 @@
+/*
+ * ENERGIAVIVA AI - Extra effects (V7, task 15.3, Req 15.3, 15.4).
+ *
+ * Own CSS module for EnergyPulse, ScanlineLoader, GridBackdrop and
+ * ShimmerSkeleton. Animations use only transform, opacity and
+ * stroke-dashoffset. Under prefers-reduced-motion: reduce every animation is
+ * removed and a static, legible state is shown instead.
+ *
+ * Every class and keyframe carries the `ev` prefix. CSS Modules hash these
+ * names, but if this file were ever compiled as global CSS again, a generic
+ * name such as `.grid` would hit every Tailwind `grid` element in the app.
+ */
+
+/* ---------------------------------------------------------------- EnergyPulse */
+
+.evPulse {
+  display: block;
+  overflow: visible;
+  color: var(--ev-pulse-color, #34d399);
+}
+
+.evPulseBase {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.22;
+}
+
+.evPulseTrace {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* pathLength="100": a 22-unit bright segment followed by a long gap. */
+  stroke-dasharray: 22 178;
+  stroke-dashoffset: 40;
+  animation: evPulseTravel var(--ev-pulse-duration, 2.4s) linear infinite;
+}
+
+@keyframes evPulseTravel {
+  /* Starts just before the segment enters at the left edge; leaves past the right. */
+  from {
+    stroke-dashoffset: 40;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* ------------------------------------------------------------- ScanlineLoader */
+
+.evLoader {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  /* Shrinks inside flex/grid parents instead of pushing them wider. */
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.875rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(52, 211, 153, 0.18);
+  background: rgba(6, 20, 22, 0.72);
+  color: #d1fae5;
+}
+
+.evLoaderVisual {
+  position: relative;
+  flex: none;
+  width: 3rem;
+  height: 2.25rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(52, 211, 153, 0.1) 0,
+      rgba(52, 211, 153, 0.1) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    rgba(2, 10, 12, 0.9);
+}
+
+.evLoaderBeam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(52, 211, 153, 0.55) 70%,
+    rgba(167, 243, 208, 0.95)
+  );
+  transform: translateY(-100%);
+  animation: evLoaderScan 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes evLoaderScan {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(250%);
+  }
+}
+
+.evLoaderText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.125rem;
+}
+
+.evLoaderLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.evLoaderHint {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: rgba(209, 250, 229, 0.62);
+}
+
+.evLoaderDots {
+  display: inline-flex;
+  gap: 0.2rem;
+  margin-left: 0.35rem;
+  vertical-align: middle;
+}
+
+.evLoaderDot {
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.25;
+  animation: evLoaderBlink 1.2s ease-in-out infinite;
+}
+
+.evLoaderDot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.evLoaderDot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes evLoaderBlink {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------- GridBackdrop */
+
+.evGridBackdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: var(--z-bg, 0);
+}
+
+.evGridBackdropFixed {
+  position: fixed;
+}
+
+.evGridLines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--ev-grid-line, rgba(52, 211, 153, 0.09)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ev-grid-line, rgba(52, 211, 153, 0.09)) 1px, transparent 1px);
+  background-size: var(--ev-grid-cell, 40px) var(--ev-grid-cell, 40px);
+  background-position: center center;
+}
+
+.evGridVignette {
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+}
+
+.evGridGlow {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 70%;
+  height: 60%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at top, rgba(16, 185, 129, 0.16), transparent 70%);
+  opacity: 0.7;
+  animation: evGridBreath 7s ease-in-out infinite;
+}
+
+@keyframes evGridBreath {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+/* ------------------------------------------------------------ ShimmerSkeleton */
+
+.evSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.evSkeletonCard {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(52, 211, 153, 0.12);
+  background: rgba(6, 20, 22, 0.6);
+}
+
+.evSkeletonRow {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.evBone {
+  position: relative;
+  overflow: hidden;
+  height: 0.75rem;
+  border-radius: 0.375rem;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.evBoneTitle {
+  height: 1.1rem;
+  width: 45%;
+}
+
+.evBoneValue {
+  height: 2rem;
+  width: 35%;
+}
+
+.evBoneHeader {
+  background: rgba(148, 163, 184, 0.2);
+}
+
+.evBone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(167, 243, 208, 0.12) 50%,
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: evBoneShimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes evBoneShimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ------------------------------------------------------- Reduced motion (15.4) */
+
+@media (prefers-reduced-motion: reduce) {
+  .evPulseTrace {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+
+  .evLoaderBeam {
+    animation: none;
+    transform: translateY(75%);
+    opacity: 0.6;
+  }
+
+  .evLoaderDot {
+    animation: none;
+    opacity: 0.6;
+  }
+
+  .evGridGlow {
+    animation: none;
+  }
+
+  .evBone::after {
+    animation: none;
+    display: none;
+  }
+}
